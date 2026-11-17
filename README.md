@@ -13,16 +13,18 @@ This repository contains a starter business website and admin dashboard built wi
 
 ## Run locally
 
-Requirements: Node.js 20+ and an account/project on Supabase.
+Requirements: Node.js 22 LTS and a Supabase project.
 
-1. Create a Supabase project you control.
-2. Open the Supabase SQL Editor and run the complete `supabase/schema.sql` file.
-3. Copy `frontend/.env.example` to `frontend/.env` and fill in your Supabase project URL and publishable key (`sb_publishable_...`).
-4. Copy `backend/.env.example` to `backend/.env` and fill in the Supabase project URL and secret key (`sb_secret_...`).
-5. Keep the secret key only in the backend environment. Never put it in the frontend or commit any real `.env` file.
-6. In one terminal run: `cd backend && npm install && npm run dev`
-7. In another terminal run: `cd frontend && npm install && npm run dev`
-8. Visit `http://localhost:5173`. The API health endpoint is `http://localhost:4000/api/health`.
+1. In Supabase SQL Editor, run the complete `supabase/schema.sql` file once.
+2. Create `frontend/.env` from `frontend/.env.example` and fill in your project URL and publishable key.
+3. Create `backend/.env` from `backend/.env.example` and fill in your project URL and secret key.
+4. Keep the backend secret key only in `backend/.env`. Never put it in the frontend or commit any real `.env` file.
+5. Open a terminal in the **top-level project folder** (the folder containing this root `package.json`).
+6. Run `npm run setup` once to install dependencies for the root, backend and frontend.
+7. Run `npm run dev` to start both backend and frontend together.
+8. Open `http://localhost:5174`. The API health endpoint is `http://localhost:4000/api/health`.
+
+The top-level `npm run dev` command starts both servers. Keep that terminal open. Press `Ctrl+C` once to stop both.
 
 ## Create the owner/admin account
 
