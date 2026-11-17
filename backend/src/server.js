@@ -15,7 +15,7 @@ app.use(cors({
 app.use(express.json({ limit: '25kb' }));
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 80 }));
 
-const db = process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
+const db = process.env.SUPABASE_URL && process.env.SUPABASE_SECRET_KEY
   ? createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } })
   : null;
 
