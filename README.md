@@ -17,9 +17,9 @@ Requirements: Node.js 20+ and an account/project on Supabase.
 
 1. Create a Supabase project you control.
 2. Open the Supabase SQL Editor and run the complete `supabase/schema.sql` file.
-3. Copy `frontend/.env.example` to `frontend/.env` and fill in your Supabase project URL and publishable/anon key.
-4. Copy `backend/.env.example` to `backend/.env` and fill in the Supabase project URL and service-role secret.
-5. Keep the service-role secret only in the backend environment. Never put it in the frontend or commit any real `.env` file.
+3. Copy `frontend/.env.example` to `frontend/.env` and fill in your Supabase project URL and publishable key (`sb_publishable_...`).
+4. Copy `backend/.env.example` to `backend/.env` and fill in the Supabase project URL and secret key (`sb_secret_...`).
+5. Keep the secret key only in the backend environment. Never put it in the frontend or commit any real `.env` file.
 6. In one terminal run: `cd backend && npm install && npm run dev`
 7. In another terminal run: `cd frontend && npm install && npm run dev`
 8. Visit `http://localhost:5173`. The API health endpoint is `http://localhost:4000/api/health`.
