@@ -1,4 +1,9 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const backendDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+dotenv.config({ path: path.join(backendDir, '.env') });
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -10,7 +15,7 @@ const port = process.env.PORT || 4000;
 
 app.use(helmet());
 app.use(cors({
-  origin: (process.env.CORS_ORIGIN || 'http://localhost:5173').split(',').map(x => x.trim())
+  origin: (process.env.CORS_ORIGIN || 'http://localhost:5174,http://localhost:5173').split(',').map(x => x.trim())
 }));
 app.use(express.json({ limit: '25kb' }));
 app.use('/api', rateLimit({ windowMs: 15 * 60 * 1000, limit: 80 }));
@@ -49,4 +54,12 @@ app.post('/api/inquiries', async (req, res) => {
   return res.status(201).json({ ok: true });
 });
 
-app.listen(port, () => console.log(`FutureX AI API running on port ${port}`));
+const server = app.listen(port, () => console.log(`FutureX AI API running on port ${port}`));
+server.on('error', (error) => {
+  if (error.code === 'EADDRINUSE') {
+    console.error(`Port ${port} is already in use. Stop the existing FutureX AI backend before starting another copy.`);
+  } else {
+    console.error('Backend startup failed:', error.message);
+  }
+  process.exit(1);
+});
